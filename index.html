@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="icon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Engine Core</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="ui">
+        <div id="uiHeader">
+            <h2>3D OBJECT CONTROL</h2>
+            <button id="collapseBtn" title="Collapse / expand menu">&minus;</button>
+        </div>
+
+        <div id="uiBody">
+            <details>
+                <summary>Controls</summary>
+                <p><strong>WASD:</strong> Rotate</p>
+                <p><strong>SPACE:</strong> Random color</p>
+                <p><strong>R:</strong> Toggle auto-rotate</p>
+                <p><strong>DRAG:</strong> Rotate (auto off)</p>
+                <p><strong>SHIFT+DRAG:</strong> Move light</p>
+                <p><strong>WHEEL:</strong> Zoom</p>
+            </details>
+
+            <details open>
+                <summary>Model</summary>
+                <input autocomplete="off" type="file" id="fileInput" accept=".obj,.mtl,.gltf,.glb,.bin,.png,.jpg,.jpeg,.webp" multiple hidden>
+                <input autocomplete="off" type="file" id="folderInput" webkitdirectory multiple hidden>
+                <div class="btnRow">
+                    <button id="uploadBtn" title="Pick OBJ / GLTF / GLB files">Files</button>
+                    <button id="folderBtn" class="secondary" title="Pick a folder (for .gltf + textures)">Folder</button>
+                    <button id="resetModelBtn" class="secondary" title="Back to the default shape">Reset</button>
+                </div>
+                <p class="hint">Or drop files / a folder on the page. A .gltf needs its .bin and textures: use Folder, or a single .glb.</p>
+                <p id="loadStatus" class="hint"></p>
+            </details>
+
+            <details open>
+                <summary>Color</summary>
+                <input autocomplete="off" type="color" id="colorPicker" value="#00ffcc">
+                <label class="check"><input autocomplete="off" type="checkbox" id="tintModel"> Apply to loaded model</label>
+            </details>
+
+            <details open>
+                <summary>Lighting</summary>
+                <label class="slider">X <input autocomplete="off" type="range" id="lightX" min="-15" max="15" step="0.1" value="5"><span id="lightXVal">5.0</span></label>
+                <label class="slider">Y <input autocomplete="off" type="range" id="lightY" min="-15" max="15" step="0.1" value="5"><span id="lightYVal">5.0</span></label>
+                <label class="slider">Z <input autocomplete="off" type="range" id="lightZ" min="-15" max="15" step="0.1" value="5"><span id="lightZVal">5.0</span></label>
+                <label class="slider">Pwr <input autocomplete="off" type="range" id="lightI" min="0" max="5" step="0.05" value="1.5"><span id="lightIVal">1.5</span></label>
+                <label class="slider">Amb <input autocomplete="off" type="range" id="ambientI" min="0" max="3" step="0.05" value="0.5"><span id="ambientIVal">0.5</span></label>
+                <label class="row">Light color <input autocomplete="off" type="color" id="lightColor" value="#ffffff"></label>
+                <label class="check"><input autocomplete="off" type="checkbox" id="showLight" checked> Show light marker</label>
+                <button id="resetLightBtn" class="secondary">Reset Light</button>
+            </details>
+
+            <p id="status">Auto-Rotate: ON</p>
+        </div>
+    </div>
+
+    <div id="dropOverlay">Drop OBJ / GLTF / GLB files here</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/MTLLoader.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
